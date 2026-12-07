@@ -20,7 +20,6 @@ function setup () {
   let w = width / cow.width;
   let h = height / cow.height;
   cow.loadPixels();
-console.log('',cow.width )
   for (let j = 0; j < cow.width; j += gridSize) {
     let row = '';
     for (let i = 0; i < cow.width; i += gridSize) {

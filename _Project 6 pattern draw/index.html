@@ -3,6 +3,11 @@
   <head>
     <link rel="stylesheet" type="text/css" href="style.css">
     <script src="../p5.min.js"></script>
+   
+    <script> 
+    let innerHeight = window.innerHeight 
+    // console.log(innerHeight)
+    </script>
 
     <meta charset="utf-8">
   </head>
@@ -12,6 +17,11 @@
       <button onclick="setPattern('linear')">gradient</button>
       <button onclick="setPattern('radial')">radial</button>
       <button onclick="setPattern('stripes')">stripes</button>
+      
+      <label for="width">Canvas width</label>
+      <input type="number" id="width" name="width" value=innerHeight>
+      <label for="length">Canvas length</label>
+      <input type="number" id="width" name="width">
     </div>
     <script src="sketch.js"></script>
     <script src="script.js"></script>

@@ -14,7 +14,7 @@ let points = [];
 let drawing = false;
 let shapes = [];
 let currentPattern = 'polka';
-W
+
 function setup() {
     // background(0);
     cols = 60 // parseInt(slider.value);
@@ -235,13 +235,4 @@ function clearAll() {
 // --- Exports ---
 function exportAsPNG() {
     saveCanvas(cnv, 'dronk', 'png');
-}
-
-function exportAsHTML() {
-    let dataURL = cnv.elt.toDataURL('image/png');
-    let html = `<!DOCTYPE html><html><head><style>body{margin:0;background:#fff;display:flex;justify-content:center;align-items:center;min-height:100vh}img{max-width:100%;}</style></head><body><img src="${dataURL}"/></body></html>`;
-    let a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-    a.download = 'dronk.html';
-    a.click();
 }

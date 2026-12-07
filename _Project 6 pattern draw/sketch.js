@@ -2,6 +2,8 @@
 let drawing = false;
 let shapes = [];
 let currentPattern = 'polka';
+let w = document.getElementById("width").value
+console.log(w)
 
 function setPattern(name) {
     currentPattern = name;
@@ -12,7 +14,7 @@ function setup() {
 }
 
 function windowResized() {
-    resizeCanvas(windowWidth, windowHeight);
+    // resizeCanvas(windowWidth, windowHeight);
 }
 
 function mousePressed() {

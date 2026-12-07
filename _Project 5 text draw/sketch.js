@@ -32,6 +32,24 @@ function setup() {
   noStroke();
 }
 
+function updateGridSize() {
+  gridSize = floor(windowWidth / cols);
+  rows = floor(windowHeight / gridSize);
+
+  let oldGrid = grid;
+  grid = [];
+  for (let i = 0; i < cols; i++) {
+    grid[i] = [];
+    for (let j = 0; j < rows; j++) {
+      grid[i][j] = (oldGrid[i] && oldGrid[i][j]) ? oldGrid[i][j] : ' ';
+    }
+  }
+
+  resizeCanvas(cols * gridSize, rows * gridSize);
+  loop();
+}
+
+
 function draw() {
   background(220, 254, 82);
   
@@ -193,20 +211,4 @@ function keyPressed() {
   }
 }
 
-function updateGridSize() {
-  gridSize = floor(windowWidth / cols);
-  rows = floor(windowHeight / gridSize);
-
-  let oldGrid = grid;
-  grid = [];
-  for (let i = 0; i < cols; i++) {
-    grid[i] = [];
-    for (let j = 0; j < rows; j++) {
-      grid[i][j] = (oldGrid[i] && oldGrid[i][j]) ? oldGrid[i][j] : ' ';
-    }
-  }
-
-  resizeCanvas(cols * gridSize, rows * gridSize);
-  loop();
-}
 
